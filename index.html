@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học tiếng Anh cơ bản</title>
+<meta name="claude:search" content="App học tiếng Anh cơ bản cho người Việt: 34 chủ điểm ngữ pháp có mục lục và bài kiểm tra, hơn 500 từ vựng có phiên âm IPA, bài luyện các âm khó, hơn 200 câu giao tiếp và mẫu câu có giọng đọc, hội thoại nhập vai, luyện phát âm bằng micro, ôn tập thẻ theo lặp lại ngắt quãng và mười trò chơi. Giao diện tươi sáng với dải màu đỏ, chữ tròn thân thiện, chia tab, giống ứng dụng học ngoại ngữ kiểu flashcard và quiz.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d7263d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Học tiếng Anh">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#1b1d24,#f1f2f5);--mute:light-dark(#5d6270,#a6abb8);--red:#d7263d;--teal:light-dark(#0b8a86,#2fb3ad);--tealt:light-dark(#0b8a86,#5fd6d0);--sun:#ffcf3f;--card:light-dark(#f4f5f8,#1f222b);--line:light-dark(#e3e5ea,#2e323d);--ok:light-dark(#0f8a4a,#41c47e);--bad:light-dark(#c4261d,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select{font:inherit;font-size:16px}
+a{color:var(--tealt)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.inp{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink);min-height:44px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:16px}
+header h1{font-size:clamp(24px,5vw,38px);font-weight:900;flex:1 1 240px}
+header h1 small{display:block;font-size:15px;font-weight:600;opacity:.92;margin-top:4px}
+.stats{display:flex;gap:8px}
+.stat{background:rgba(255,255,255,.16);border-radius:14px;padding:6px 12px;text-align:center;min-width:72px}
+.stat b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.stat span{font-size:12px}
+nav{display:flex;gap:4px;margin-top:8px;width:100%;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;background:transparent;color:#fff;font-weight:800;font-size:15px;border-radius:14px 14px 0 0;padding:10px 14px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--red)}
+.voicebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px;color:var(--mute);font-size:14px}
+.voicebar select{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink);min-height:40px}
+.voicebar label{display:flex;gap:6px;align-items:center}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Học tiếng Anh cơ bản<small>Ngữ pháp, từ vựng, giao tiếp, luyện nói và trò chơi</small></h1>
+    <div class="stats">
+      <div class="stat"><b id="sXP">0</b><span>điểm</span></div>
+      <div class="stat"><b id="sDays">0</b><span>ngày liên tiếp</span></div>
+      <div class="stat"><b id="sDue">0</b><span>thẻ cần ôn</span></div>
+    </div>
+    <nav role="tablist">
+      <button role="tab" id="t-grammar" data-tab="grammar" aria-selected="true">Ngữ pháp</button>
+      <button role="tab" id="t-vocab" data-tab="vocab" aria-selected="false">Từ vựng</button>
+      <button role="tab" id="t-talk" data-tab="talk" aria-selected="false">Giao tiếp</button>
+      <button role="tab" id="t-dialog" data-tab="dialog" aria-selected="false">Hội thoại</button>
+      <button role="tab" id="t-review" data-tab="review" aria-selected="false">Ôn tập</button>
+      <button role="tab" id="t-game" data-tab="game" aria-selected="false">Trò chơi</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap voicebar">
+  <label>Giọng đọc <select id="accent"><option value="en-US">Anh Mỹ</option><option value="en-GB">Anh Anh</option></select></label>
+  <label>Tốc độ <select id="rate"><option value="1">Bình thường</option><option value="0.75">Chậm</option><option value="0.55">Rất chậm</option></select></label>
+  <span id="voiceNote"></span><span id="micNote"></span>
+</div>
+
+<style>
+main{padding-bottom:56px}
+.gtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.gtop .inp{flex:1 1 240px}
+.chips,.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chips button,.cats button{flex:none;background:var(--card);font-weight:800;padding:6px 14px;border-radius:999px;min-height:40px}
+.chips button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.cats button[aria-current=true]{background:var(--red);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}
+.side h4{font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:800}
+.side h4:first-child{margin-top:0}
+.side button{display:flex;width:100%;gap:8px;align-items:center;background:transparent;text-align:left;padding:6px 10px;min-height:38px;font-weight:700;font-size:15px;border-radius:10px}
+.side button:hover{background:var(--card)}
+.side button[aria-current=true]{background:var(--teal);color:#fff}
+.tick{margin-left:auto;color:var(--ok);font-weight:900}
+.side button[aria-current=true] .tick{color:#fff}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.grp{margin-bottom:22px}
+.grph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.grp h3{font-size:20px;font-weight:900}
+.grp h3 small{font-size:14px;color:var(--mute);font-weight:700}
+.grp p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.hl{color:var(--red)}
+.mini{background:var(--card);font-weight:800;font-size:14px;padding:4px 12px;min-height:36px;border:2px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.cards button{background:var(--card);text-align:left;padding:12px 14px;border-radius:14px;border-left:5px solid var(--c,var(--teal))}
+.cards button b{display:block;font-weight:900}
+.cards button span{display:block;font-size:13px;color:var(--mute)}
+.cards button.done{background:light-dark(#e7f6ee,#18301f)}
+.jump{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:8px;padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.jump select{flex:1;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;min-height:44px;font-weight:700}
+.jump button{background:var(--card);font-weight:800;padding:0 14px}
+.panel h2,.sec h2{font-size:clamp(26px,4.5vw,38px);font-weight:900;margin-bottom:6px}
+.crumb{font-size:14px;font-weight:800;color:var(--tealt);margin-bottom:4px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:70ch;font-size:17px}
+.formula{background:var(--sun);color:#1b1d24;border-radius:16px;padding:14px 18px;font-weight:800;font-size:18px;margin-bottom:16px}
+.formula div+div{margin-top:4px}
+.note{border-left:4px solid var(--teal);padding:4px 14px;margin:14px 0;max-width:70ch}
+.ex,.vrow{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ex .t,.vrow .t{flex:1}
+.en{font-weight:800;font-size:17px}
+.vi{color:var(--mute);font-size:15px}
+.who{font-size:13px;font-weight:900;color:var(--tealt)}
+.tip{font-size:13px;color:var(--tealt);font-weight:700}
+.ipa{font-weight:600;color:var(--tealt);font-size:15px;font-family:"Segoe UI","Noto Sans",system-ui,sans-serif}
+.spk,.mic{color:#fff;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0}
+.spk{background:var(--red)}
+.mic{background:var(--teal)}
+.spk svg,.mic svg,.play svg{width:20px;height:20px;fill:currentColor}
+.mic.rec,.play.rec{animation:pulse 1s infinite;background:#e0a400}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,164,0,.25)}}
+.star,.add{background:transparent;width:40px;flex:none;font-size:22px;color:var(--mute);padding:0}
+.star[aria-pressed=true]{color:#e0a400}
+.add{font-weight:900;border:2px solid var(--line);height:40px;min-height:40px;font-size:20px}
+.add[aria-pressed=true]{color:var(--ok);border-color:var(--ok)}
+.pron{font-size:15px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.pron .live{color:#c98a00;font-weight:800}
+.pron .w-ok{color:var(--ok);font-weight:800}
+.pron .w-bad{color:var(--bad);font-weight:800;text-decoration:underline wavy}
+.pron .heard{color:var(--mute);font-size:13px;margin-top:2px}
+.score{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:900;color:#fff;margin-right:4px}
+.score.good{background:var(--ok)}.score.mid{background:#c98a00}.score.low{background:var(--bad)}
+.bad{color:var(--bad)}
+.panel h3,.sec h3{font-size:20px;font-weight:900;margin:26px 0 10px}
+.q{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.q p{margin:0 0 10px;font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--bg);border:2px solid var(--line);padding:8px 16px;font-weight:700}
+.opts.big button{flex:1 1 200px;font-size:17px;padding:12px}
+.opts button.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+.opts button.bad{border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:8px;font-size:15px;font-weight:800}
+.pn{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pn button{flex:1 1 200px;background:var(--card);text-align:left;padding:12px 16px}
+.pn button span{display:block;font-size:13px;color:var(--mute)}
+.pn button b{font-weight:900}
+.pn .nx{text-align:right}
+.empty{color:var(--mute);padding:20px 0}
+.btn{background:var(--teal);color:#fff;font-weight:800;padding:10px 18px}
+.btn.alt{background:var(--card);color:var(--ink)}
+.bigbtn{width:100%;font-size:18px;padding:14px;margin:8px 0}
+.sub-tabs{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:12px;max-width:560px}
+.sub-tabs button{flex:1;background:transparent;font-weight:800;padding:6px 10px;border-radius:10px;min-height:40px}
+.sub-tabs button[aria-current=true]{background:var(--bg);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px}
+.tools .inp{flex:1 1 220px}
+.cnt{font-size:14px;color:var(--mute);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.m{color:var(--mute);font-size:15px;margin:0 0 6px}
+</style>
+<main class="wrap">
+
+<section id="grammar">
+  <div class="gtop">
+    <input class="inp" id="gSearch" type="search" placeholder="Tìm chủ điểm: thì, so sánh, bị động, some any..." aria-label="Tìm chủ điểm ngữ pháp">
+    <div class="chips" id="gChips"></div>
+  </div>
+  <div class="split">
+    <aside class="side" id="gSide" aria-label="Mục lục ngữ pháp"></aside>
+    <div class="panel" id="gPanel"></div>
+  </div>
+</section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
+.pair{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;padding:6px 8px}
+.prow{flex:1;display:flex;gap:6px;align-items:center}
+.prow b{flex:1;font-size:18px;font-weight:900}
+.prow .spk,.prow .mic{width:40px;height:40px;min-height:40px}
+.vs{color:var(--mute);font-weight:800;font-size:13px}
+.pair+.pron,.prow+.pron{grid-column:1/-1;border:0}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 28px}
+</style>
+<section id="vocab" class="sec" hidden>
+  <h2>Từ vựng và phát âm</h2>
+  <div class="sub-tabs" id="vSub"><button data-s="words" aria-current="true">Từ vựng</button><button data-s="sounds" aria-current="false">Âm khó</button></div>
+  <div id="vWords">
+    <div class="cats" id="vCats"></div>
+    <div class="tools"><input class="inp" id="vSearch" type="search" placeholder="Tìm từ: apple, bác sĩ, màu..." aria-label="Tìm từ vựng"></div>
+    <div class="cnt" id="vInfo"></div>
+    <div class="vlist" id="vList"></div>
+  </div>
+  <div id="vSounds" hidden></div>
+</section>
+
+<style>
+.tog{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--teal)}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 28px}
+.ex.playing .en{color:var(--red)}
+.hide-en .ex .en{filter:blur(7px);cursor:pointer;user-select:none}
+.hide-en .ex.show .en{filter:none}
+.pat{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.pat h3{font-size:21px;font-weight:900;color:var(--red);margin:0 0 4px}
+.pat .ex:last-child{border-bottom:0}
+</style>
+<section id="talk" class="sec" hidden>
+  <h2>Câu giao tiếp và mẫu câu</h2>
+  <p class="lead">Bấm loa để nghe, bấm micro để nói và được chấm điểm. Bật "Luyện nói" để che câu tiếng Anh: tự nói trước, rồi chạm vào câu để kiểm tra. Bấm ☆ để đưa câu vào Ôn tập.</p>
+  <div class="sub-tabs" id="tSub"><button data-s="topic" aria-current="true">Theo chủ đề</button><button data-s="pattern" aria-current="false">Mẫu câu</button><button data-s="fav" aria-current="false">Đã lưu</button></div>
+  <div class="cats" id="cats"></div>
+  <div class="tools">
+    <input class="inp" id="search" type="search" placeholder="Tìm câu: cảm ơn, price, đường, bác sĩ..." aria-label="Tìm câu">
+    <button class="btn" id="playAll">Đọc liên tục</button>
+    <button class="btn alt" id="stopAll">Dừng</button>
+    <label class="tog"><input type="checkbox" id="hideEn"> Luyện nói</label>
+  </div>
+  <div class="cnt" id="cnt"></div>
+  <div id="phr"></div>
+</section>
+
+<style>
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.bub{max-width:min(520px,88%);background:var(--card);border-radius:18px 18px 18px 4px;padding:10px 14px}
+.bub.me{align-self:flex-end;background:light-dark(#dff3f2,#173634);border-radius:18px 18px 4px 18px}
+.bubscore{align-self:flex-end;font-size:13px;font-weight:900;color:var(--ok);margin-top:-4px}
+.myturn{border:3px solid var(--teal);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.myturn .vi.big{font-size:20px;color:var(--ink);font-weight:800;margin:4px 0}
+.myturn .en.hidden{display:none}
+.msgline{color:var(--mute);font-weight:700}
+.done-box{text-align:center;background:var(--card);border-radius:18px;padding:20px;margin:12px 0}
+.bigscore{font-size:clamp(34px,7vw,52px);font-weight:900;color:var(--teal);line-height:1.1;margin:6px 0}
+.bigscore small{font-size:20px;color:var(--mute)}
+</style>
+<section id="dialog" class="sec" hidden>
+  <h2>Hội thoại nhập vai</h2>
+  <div id="dBox"></div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kpis b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:var(--red)}
+.kpis span{font-size:13px;color:var(--mute);font-weight:700}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.addrow select,.addrow .inp{flex:1 1 200px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;min-height:44px;font-weight:700}
+.fc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:150px;align-items:end}
+.fc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.fc i{display:block;width:70%;background:var(--teal);border-radius:6px 6px 0 0;min-height:3px}
+.fc b{font-size:14px;font-weight:900}
+.fc span{font-size:12px;color:var(--mute)}
+.flash{background:var(--card);border-radius:22px;padding:20px;text-align:center;max-width:620px;margin:0 auto}
+.fmeta{font-size:13px;color:var(--mute);font-weight:700}
+.front{font-size:clamp(26px,6vw,40px);font-weight:900;margin:18px 0 10px;overflow-wrap:anywhere}
+.front .ipa{font-size:18px}
+.back{font-size:clamp(20px,4.5vw,28px);font-weight:800;color:var(--tealt);margin-bottom:10px;padding-top:12px;border-top:2px dashed var(--line)}
+.center{justify-content:center}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.grades button{padding:8px 4px;color:#fff}
+.grades b{display:block;font-weight:900}
+.grades span{font-size:12px;opacity:.9}
+.g0{background:var(--bad)}.g1{background:#c98a00}.g2{background:var(--teal)}.g3{background:var(--ok)}
+.toast{background:var(--sun);color:#1b1d24;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:10px}
+.test{max-width:720px}
+.tprog{height:10px;background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.tprog i{display:block;height:100%;background:var(--teal)}
+.tmeta{font-size:13px;color:var(--mute);font-weight:700}
+.tq{font-size:clamp(20px,4vw,26px);font-weight:900;margin:10px 0 14px}
+.bars{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.bar i{height:14px;background:var(--card);border-radius:7px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--teal)}
+.bar em{font-style:normal;text-align:right;font-weight:900}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:360px}
+.cal span{font-size:11px;color:var(--mute);text-align:center;font-weight:700}
+.cal i{aspect-ratio:1;border-radius:6px;background:var(--card)}
+.cal i.on{background:var(--red)}
+.cal i.td{outline:2px solid var(--ink)}
+.code{font-size:clamp(26px,6vw,36px);font-weight:900;letter-spacing:.12em;color:var(--red);margin:6px 0}
+</style>
+<section id="review" class="sec" hidden>
+  <h2>Ôn tập</h2>
+  <div class="sub-tabs" id="rSub"><button data-s="cards" aria-current="true">Ôn thẻ</button><button data-s="test" aria-current="false">Kiểm tra</button><button data-s="prog" aria-current="false">Tiến độ</button></div>
+  <div id="rBox"></div>
+</section>
+
+<style>
+.vsel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;font-weight:700}
+.vsel select{border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;min-height:44px;font-weight:700}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px;margin-bottom:16px}
+.games button{background:var(--card);text-align:left;padding:12px 14px;border-radius:16px;border:3px solid transparent}
+.games button b{display:block;font-size:17px;font-weight:900}
+.games button span{font-size:13px;color:var(--mute)}
+.games button[aria-current=true]{border-color:var(--red)}
+.stage{background:var(--teal);color:#fff;border-radius:24px;padding:clamp(16px,3vw,28px);min-height:360px}
+.stage.small{min-height:0}
+.stage h3{margin:0 0 4px;font-size:24px;font-weight:900}
+.stage .sub{opacity:.92;margin:0 0 16px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:#fff;color:#1b1d24;font-weight:800;padding:12px 6px;min-height:72px;border-radius:14px;font-size:15px;overflow-wrap:anywhere;transition:transform .15s}
+.tile.vi{background:var(--sun)}
+.tile.sel{outline:4px solid var(--red)}
+.tile.done{opacity:.25;pointer-events:none}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.big{font-size:clamp(28px,6vw,46px);font-weight:900;margin:10px 0 18px;overflow-wrap:anywhere}
+.mid{font-size:clamp(20px,3.5vw,28px);font-weight:900;margin:10px 0 18px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.choices.one{grid-template-columns:minmax(0,1fr)}}
+.choices button{background:#fff;color:#1b1d24;font-weight:800;padding:14px;font-size:17px}
+.choices button.ok{background:var(--sun)}
+.choices button.bad{background:#ffd2cc;color:#8a1a12}
+.play{background:var(--red);color:#fff;font-weight:900;padding:12px 20px;font-size:18px;display:inline-flex;gap:10px;align-items:center}
+.line{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;background:rgba(255,255,255,.15);border-radius:14px;padding:8px;margin:10px 0}
+.chip{background:#fff;color:#1b1d24;font-weight:800;padding:8px 14px}
+.pool .chip{background:var(--sun)}
+.gbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.w{background:#fff;color:var(--teal);font-weight:900;padding:10px 18px}
+.g{background:rgba(255,255,255,.2);color:#fff;font-weight:800;padding:10px 18px}
+.msg{font-weight:900;font-size:18px;min-height:28px;margin-top:10px}
+.spell{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.spell input{flex:1 1 200px;border:0;border-radius:12px;padding:12px 14px;font-weight:800;letter-spacing:.04em;color:#1b1d24;background:#fff}
+.hint{font-size:24px;font-weight:900;letter-spacing:.25em;margin:8px 0;overflow-wrap:anywhere}
+.timer{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.timer i{display:block;height:100%;background:var(--sun);width:100%}
+.tf{display:flex;gap:10px}
+.tf button{flex:1;font-weight:900;font-size:20px;padding:14px;background:#fff}
+.tf .y{color:var(--ok)}.tf .n{color:var(--bad)}
+.stage .pron.light{border:0;background:#fff;color:#1b1d24;border-radius:12px;padding:10px 12px;margin-top:12px}
+.stage .pron.light:empty{display:none}
+</style>
+<section id="game" class="sec" hidden>
+  <h2>Trò chơi tiếng Anh</h2>
+  <p class="lead">Mỗi câu đúng được 10 điểm. Các trò từ vựng chọn được chủ đề.</p>
+  <div class="games" id="games"></div>
+  <div class="vsel" id="vsel"><label>Chủ đề từ vựng <select id="vTopic"></select></label></div>
+  <div class="stage" id="stage"></div>
+</section>
+</main>
+
+<script src="js/config.js" onerror="void 0"></script>
+<script src="js/data-grammar.js"></script>
+<script src="js/data-talk.js"></script>
+<script src="js/data-vocab.js"></script>
+<script src="js/data-sounds.js"></script>
+<script src="js/data-dialogues.js"></script>
+<script src="js/app.js"></script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
+</body>
+</html>
