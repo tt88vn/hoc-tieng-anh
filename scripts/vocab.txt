@@ -1,0 +1,556 @@
+# Gia đình, con người
+mother|mẹ
+father|bố
+parents|bố mẹ
+sister|chị / em gái
+brother|anh / em trai
+grandmother|bà
+grandfather|ông
+husband|chồng
+wife|vợ
+son|con trai
+daughter|con gái
+child|đứa trẻ
+baby|em bé
+uncle|chú, bác, cậu
+aunt|cô, dì, bác gái
+cousin|anh chị em họ
+friend|bạn bè
+neighbor|hàng xóm
+man|người đàn ông
+woman|người phụ nữ
+boy|cậu bé
+girl|cô bé
+people|mọi người
+family|gia đình
+guest|khách
+# Đồ ăn, thức uống
+rice|cơm, gạo
+noodles|mì, bún, phở
+bread|bánh mì
+egg|trứng
+chicken|thịt gà
+beef|thịt bò
+pork|thịt heo
+fish|cá
+shrimp|tôm
+vegetables|rau
+soup|canh, súp
+salt|muối
+sugar|đường
+pepper|tiêu
+cheese|phô mai
+cake|bánh ngọt
+water|nước
+milk|sữa
+coffee|cà phê
+tea|trà
+juice|nước ép
+beer|bia
+breakfast|bữa sáng
+lunch|bữa trưa
+dinner|bữa tối
+# Trái cây, rau củ
+apple|quả táo
+banana|quả chuối
+orange|quả cam
+mango|quả xoài
+grape|quả nho
+watermelon|dưa hấu
+lemon|chanh vàng
+coconut|quả dừa
+pineapple|quả dứa
+strawberry|dâu tây
+potato|khoai tây
+tomato|cà chua
+carrot|cà rốt
+onion|hành tây
+garlic|tỏi
+cabbage|bắp cải
+corn|ngô, bắp
+bean|đậu
+mushroom|nấm
+cucumber|dưa chuột
+# Nhà cửa
+house|ngôi nhà
+home|nhà, tổ ấm
+room|căn phòng
+kitchen|nhà bếp
+bedroom|phòng ngủ
+bathroom|phòng tắm
+living room|phòng khách
+garden|khu vườn
+door|cửa ra vào
+window|cửa sổ
+floor|sàn nhà, tầng
+wall|bức tường
+roof|mái nhà
+stairs|cầu thang
+table|cái bàn
+chair|cái ghế
+bed|cái giường
+sofa|ghế sofa
+lamp|đèn bàn
+mirror|cái gương
+fridge|tủ lạnh
+fan|cái quạt
+television|ti vi
+# Đồ vật hằng ngày
+phone|điện thoại
+computer|máy tính
+key|chìa khóa
+bag|cái túi
+wallet|cái ví
+money|tiền
+book|quyển sách
+pen|bút bi
+pencil|bút chì
+paper|giấy
+cup|cái cốc
+glass|cái ly, kính
+plate|cái đĩa
+bowl|cái bát
+spoon|cái thìa
+chopsticks|đôi đũa
+knife|con dao
+bottle|cái chai
+box|cái hộp
+umbrella|cái ô
+watch|đồng hồ đeo tay
+clock|đồng hồ treo tường
+towel|khăn tắm
+soap|xà phòng
+toothbrush|bàn chải đánh răng
+# Quần áo, màu sắc
+shirt|áo sơ mi
+T-shirt|áo phông
+dress|váy liền
+skirt|chân váy
+pants|quần dài
+shorts|quần soóc
+jacket|áo khoác
+shoes|đôi giày
+socks|đôi tất
+hat|cái mũ
+glasses|kính mắt
+red|màu đỏ
+blue|màu xanh dương
+green|màu xanh lá
+yellow|màu vàng
+black|màu đen
+white|màu trắng
+pink|màu hồng
+purple|màu tím
+brown|màu nâu
+gray|màu xám
+orange#2|màu cam
+# Cơ thể, sức khỏe
+head|đầu
+hair|tóc
+face|khuôn mặt
+eye|mắt
+ear|tai
+nose|mũi
+mouth|miệng
+tooth|răng
+neck|cổ
+shoulder|vai
+arm|cánh tay
+hand|bàn tay
+finger|ngón tay
+leg|chân
+foot|bàn chân
+back|lưng
+stomach|bụng, dạ dày
+heart|tim
+doctor|bác sĩ
+nurse|y tá
+hospital|bệnh viện
+medicine|thuốc
+fever|sốt
+headache|đau đầu
+cough|ho
+healthy|khỏe mạnh
+sick|ốm
+# Công việc, nghề nghiệp
+job|công việc
+work|làm việc
+office|văn phòng
+company|công ty
+boss|sếp
+colleague|đồng nghiệp
+meeting|cuộc họp
+salary|lương
+teacher|giáo viên
+student|học sinh, sinh viên
+engineer|kỹ sư
+driver|tài xế
+farmer|nông dân
+worker|công nhân
+cook|đầu bếp
+police officer|cảnh sát
+lawyer|luật sư
+accountant|kế toán
+businessman|doanh nhân
+waiter|bồi bàn
+singer|ca sĩ
+customer|khách hàng
+interview|phỏng vấn
+email|thư điện tử
+project|dự án
+# Trường học
+school|trường học
+class|lớp học
+lesson|bài học
+homework|bài tập về nhà
+exam|kỳ thi
+test|bài kiểm tra
+question|câu hỏi
+answer|câu trả lời
+word|từ
+sentence|câu
+language|ngôn ngữ
+English|tiếng Anh
+math|môn toán
+history|lịch sử
+science|khoa học
+library|thư viện
+university|trường đại học
+dictionary|từ điển
+notebook|quyển vở
+mistake|lỗi sai
+# Thời gian
+time|thời gian
+hour|giờ
+minute|phút
+second|giây
+day|ngày
+week|tuần
+month|tháng
+year|năm
+morning|buổi sáng
+afternoon|buổi chiều
+evening|buổi tối
+night|ban đêm
+today|hôm nay
+tomorrow|ngày mai
+yesterday|hôm qua
+weekend|cuối tuần
+Monday|thứ Hai
+Tuesday|thứ Ba
+Wednesday|thứ Tư
+Thursday|thứ Năm
+Friday|thứ Sáu
+Saturday|thứ Bảy
+Sunday|Chủ nhật
+early|sớm
+late|muộn
+# Thời tiết, thiên nhiên
+weather|thời tiết
+sun|mặt trời
+rain|mưa
+wind|gió
+cloud|mây
+snow|tuyết
+storm|bão
+hot|nóng
+cold|lạnh
+warm|ấm
+cool|mát
+sunny|nắng
+rainy|có mưa
+sky|bầu trời
+sea|biển
+river|sông
+mountain|núi
+tree|cây
+flower|hoa
+forest|rừng
+island|hòn đảo
+lake|hồ
+# Động vật
+dog|con chó
+cat|con mèo
+bird|con chim
+chicken#2|con gà
+duck|con vịt
+pig|con lợn
+cow|con bò
+buffalo|con trâu
+horse|con ngựa
+monkey|con khỉ
+tiger|con hổ
+elephant|con voi
+snake|con rắn
+mouse|con chuột
+rabbit|con thỏ
+bear|con gấu
+lion|sư tử
+frog|con ếch
+butterfly|con bướm
+mosquito|con muỗi
+# Thành phố, địa điểm
+city|thành phố
+village|làng
+street|con đường
+road|đường lớn
+bridge|cây cầu
+park|công viên
+market|chợ
+supermarket|siêu thị
+shop|cửa hàng
+restaurant|nhà hàng
+cafe|quán cà phê
+bank|ngân hàng
+post office|bưu điện
+pharmacy|hiệu thuốc
+hotel|khách sạn
+museum|bảo tàng
+church|nhà thờ
+temple|chùa, đền
+cinema|rạp chiếu phim
+gym|phòng tập thể dục
+airport|sân bay
+station|nhà ga, bến xe
+corner|góc đường
+center|trung tâm
+# Giao thông, du lịch
+car|ô tô
+motorbike|xe máy
+bicycle|xe đạp
+bus|xe buýt
+taxi|taxi
+train|tàu hỏa
+plane|máy bay
+boat|con thuyền
+ticket|vé
+passport|hộ chiếu
+luggage|hành lý
+map|bản đồ
+trip|chuyến đi
+travel|du lịch
+tourist|khách du lịch
+beach|bãi biển
+holiday|kỳ nghỉ
+flight|chuyến bay
+reservation|đặt chỗ trước
+traffic|giao thông
+traffic jam|tắc đường
+left|bên trái
+right|bên phải
+straight|thẳng
+far|xa
+near|gần
+# Mua sắm, tiền bạc
+buy|mua
+sell|bán
+pay|trả tiền
+price|giá
+cheap|rẻ
+expensive|đắt
+discount|giảm giá
+cash|tiền mặt
+card|thẻ
+receipt|hóa đơn
+size|kích cỡ
+change|tiền thối, thay đổi
+cost|có giá, chi phí
+free|miễn phí, rảnh
+sale|đợt giảm giá
+gift|món quà
+order|đặt hàng, gọi món
+delivery|giao hàng
+# Động từ thường gặp
+be|thì, là, ở
+have|có
+do|làm
+make|làm, chế tạo
+go|đi
+come|đến
+get|lấy, nhận
+take|cầm, lấy, mất (thời gian)
+give|cho, đưa
+see|nhìn thấy
+look|nhìn
+watch#2|xem ti vi
+hear|nghe thấy
+listen|lắng nghe
+say|nói
+speak|nói (ngôn ngữ)
+talk|trò chuyện
+tell|kể, bảo
+ask|hỏi
+know|biết
+think|nghĩ
+understand|hiểu
+remember|nhớ
+forget|quên
+want|muốn
+need|cần
+like|thích
+love|yêu
+hate|ghét
+eat|ăn
+drink|uống
+sleep|ngủ
+wake up|thức dậy
+sit|ngồi
+stand|đứng
+walk|đi bộ
+run|chạy
+swim|bơi
+read|đọc
+write|viết
+learn|học
+study|học tập
+teach|dạy
+open|mở
+close|đóng
+start|bắt đầu
+finish|kết thúc
+help|giúp đỡ
+call|gọi điện
+wait|chờ đợi
+find|tìm thấy
+lose|làm mất, thua
+use|sử dụng
+try|thử, cố gắng
+play|chơi
+cook#2|nấu ăn
+clean|dọn dẹp
+wash|rửa, giặt
+live|sống
+die|chết
+meet|gặp gỡ
+visit|thăm
+send|gửi
+bring|mang đến
+carry|mang, xách
+put|đặt, để
+turn|rẽ, xoay
+stop|dừng lại
+leave|rời đi
+arrive|đến nơi
+return|trở về
+feel|cảm thấy
+become|trở thành
+choose|chọn
+win|thắng
+# Tính từ thường gặp
+good|tốt
+bad|xấu, tệ
+big|to, lớn
+small|nhỏ
+long|dài
+short|ngắn, thấp
+tall|cao
+new|mới
+old|cũ, già
+young|trẻ
+beautiful|xinh đẹp
+handsome|đẹp trai
+ugly|xấu xí
+fast|nhanh
+slow|chậm
+easy|dễ
+difficult|khó
+right#2|đúng
+wrong|sai
+clean#2|sạch sẽ
+dirty|bẩn
+full|đầy, no
+empty|trống rỗng
+heavy|nặng
+light|nhẹ, ánh sáng
+strong|khỏe, mạnh
+weak|yếu
+rich|giàu
+poor|nghèo
+busy|bận
+quiet|yên tĩnh
+noisy|ồn ào
+important|quan trọng
+interesting|thú vị
+boring|nhàm chán
+delicious|ngon
+dangerous|nguy hiểm
+safe|an toàn
+same|giống nhau
+different|khác nhau
+# Cảm xúc, tính cách
+happy|vui vẻ
+sad|buồn
+angry|tức giận
+tired|mệt
+hungry|đói
+thirsty|khát
+bored|chán
+excited|hào hứng
+afraid|sợ hãi
+worried|lo lắng
+surprised|ngạc nhiên
+nervous|hồi hộp
+calm|bình tĩnh
+kind|tốt bụng
+friendly|thân thiện
+funny|hài hước
+lazy|lười biếng
+smart|thông minh
+shy|nhút nhát
+honest|trung thực
+polite|lịch sự
+patient|kiên nhẫn
+proud|tự hào
+lonely|cô đơn
+# Từ để hỏi, từ nối
+what|cái gì
+where|ở đâu
+when|khi nào
+who|ai
+why|tại sao
+how|như thế nào
+which|cái nào
+because|bởi vì
+but|nhưng
+and|và
+or|hoặc
+so|vì vậy
+if|nếu
+also|cũng
+always|luôn luôn
+usually|thường xuyên
+sometimes|thỉnh thoảng
+never|không bao giờ
+very|rất
+too|quá, cũng
+again|lại, lần nữa
+already|đã rồi
+still|vẫn
+maybe|có lẽ
+# Số và lượng
+one|một
+two|hai
+three|ba
+four|bốn
+five|năm
+six|sáu
+seven|bảy
+eight|tám
+nine|chín
+ten|mười
+eleven|mười một
+twelve|mười hai
+twenty|hai mươi
+hundred|trăm
+thousand|nghìn
+million|triệu
+first|thứ nhất
+second#2|thứ hai
+half|một nửa
+many|nhiều (đếm được)
+much|nhiều (không đếm được)
+few|ít (đếm được)
+little|ít, nhỏ bé
+all|tất cả
+some|một vài
+every|mỗi, mọi

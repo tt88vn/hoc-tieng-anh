@@ -4,7 +4,8 @@ import json, pathlib, re, subprocess, sys, tempfile
 site = pathlib.Path(__file__).resolve().parent.parent / "site"
 errors = []
 
-for f in ["index.html", "sw.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"]:
+JS = ["config.js", "data-grammar.js", "data-talk.js", "data-vocab.js", "data-sounds.js", "data-dialogues.js", "app.js"]
+for f in ["index.html", "sw.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"] + ["js/" + j for j in JS]:
     if not (site / f).exists():
         errors.append(f"Thiếu file: site/{f}")
 
@@ -17,7 +18,7 @@ html = (site / "index.html").read_text(encoding="utf-8")
 if not html.lstrip().lower().startswith("<!doctype html>"):
     errors.append("index.html phải bắt đầu bằng <!DOCTYPE html>")
 
-scripts = re.findall(r"<script>(.*?)</script>", html, re.S) + [(site / "sw.js").read_text(encoding="utf-8")]
+scripts = re.findall(r"<script>(.*?)</script>", html, re.S) + [(site / "sw.js").read_text(encoding="utf-8")] + [(site / "js" / j).read_text(encoding="utf-8") for j in JS if (site / "js" / j).exists()]
 for i, code in enumerate(scripts):
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as t:
         t.write(code)

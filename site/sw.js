@@ -1,7 +1,8 @@
 // Service worker: cho phép mở app khi offline.
 // __VERSION__ được quy trình deploy thay bằng mã commit, nên mỗi lần deploy là một bộ nhớ đệm mới.
 const CACHE = 'hoc-tieng-anh-__VERSION__';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  './js/config.js', './js/data-grammar.js', './js/data-talk.js', './js/data-vocab.js', './js/data-sounds.js', './js/data-dialogues.js', './js/app.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -25,6 +26,16 @@ self.addEventListener('fetch', e => {
       fetch(req)
         .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+  const url = new URL(req.url);
+  if (url.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return;
+  if (url.pathname.endsWith('.js') && url.origin === location.origin) {
+    e.respondWith(
+      fetch(req)
+        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req))
     );
     return;
   }
