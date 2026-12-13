@@ -1,0 +1,7 @@
+# Cấu hình Cloudflare Workers: phục vụ thư mục site/ như một website tĩnh.
+name = "hoc-tieng-anh"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./site"
+not_found_handling = "single-page-application"

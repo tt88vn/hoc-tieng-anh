@@ -1,0 +1,68 @@
+name: Kiểm tra và deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Kiểm tra
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kiểm tra file và cú pháp
+        run: python3 scripts/check.py
+      - name: Gắn phiên bản vào service worker
+        run: sed -i "s/__VERSION__/${GITHUB_SHA::8}/" site/sw.js
+      - name: Đóng gói site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  github-pages:
+    name: Deploy GitHub Pages
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  cloudflare:
+    name: Deploy Cloudflare (tùy chọn)
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - name: Bỏ qua nếu chưa cài khóa Cloudflare
+        if: env.HAS_CF != 'true'
+        run: echo "Chưa có CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID, bỏ qua Cloudflare."
+      - uses: actions/checkout@v4
+        if: env.HAS_CF == 'true'
+      - name: Gắn phiên bản vào service worker
+        if: env.HAS_CF == 'true'
+        run: sed -i "s/__VERSION__/${GITHUB_SHA::8}/" site/sw.js
+      - name: Deploy lên Cloudflare Workers
+        if: env.HAS_CF == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
