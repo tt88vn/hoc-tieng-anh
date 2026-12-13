@@ -20,14 +20,14 @@ wrangler.toml         # cấu hình Cloudflare Workers
 Mỗi lần push lên nhánh `main`:
 
 1. **Kiểm tra**: đủ file, manifest hợp lệ, JavaScript không lỗi cú pháp. Lỗi thì dừng, không deploy.
-2. **GitHub Pages**: deploy lên `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
+2. **GitHub Pages**: đẩy thư mục `site/` lên nhánh `gh-pages`, web có ở `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
 3. **Cloudflare Workers** (tùy chọn): chỉ chạy khi đã cài khóa Cloudflare.
 
 Pull request chỉ chạy bước kiểm tra.
 
 ### Bật GitHub Pages (một lần)
 
-Settings → Pages → Build and deployment → Source: chọn **GitHub Actions**.
+Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: **gh-pages** / **(root)** → Save.
 
 ### Bật Cloudflare (tùy chọn, một lần)
 
